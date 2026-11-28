@@ -259,13 +259,31 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-primary px-4 py-10 text-primary-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <p className="flex items-center gap-2 font-display text-lg font-semibold"><PawPrint className="size-5" /> Veterinaria El Paraíso</p>
-          <p className="text-sm opacity-80">C. Aldama 27, La Unión del Cuatro, Jalisco · {PHONE_LABEL}</p>
-          <p className="flex items-center gap-1 text-sm opacity-80">Hecho con <Heart className="size-4 fill-current" /> © {new Date().getFullYear()}</p>
-        </div>
-      </footer>
+<footer>
+  <div className="bg-primary px-4 py-10 text-primary-foreground">
+    <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+      <p className="flex items-center gap-2 font-display text-lg font-semibold"><PawPrint className="size-5" /> Veterinaria El Paraíso</p>
+      <p className="text-sm opacity-80">C. Aldama 27, La Unión del Cuatro, Jalisco · {PHONE_LABEL}</p>
+      <p className="flex items-center gap-1 text-sm opacity-80">Hecho con <Heart className="size-4 fill-current" /> © {new Date().getFullYear()}</p>
+    </div>
+  </div>
+
+  <div className="bg-gray-900 px-4 py-8 text-white">
+    <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-right">
+      <img
+        src="/cucei-logo.png"
+        alt="Logo CUCEI"
+        className="h-20 w-auto rounded-md bg-white p-1"
+      />
+      <div className="space-y-1 text-sm">
+        <p><b>Alumno:</b> Karen Itzell Sanchez Rodriguez</p>
+        <p><b>Materia:</b> Desarrollo de Aplicaciones Web en la Nube y Móviles</p>
+        <p><b>Profesor:</b> Zeus Emanuel Gutierrez Cobian</p>
+        <p><b>Calendario:</b> Ciclo 2026B</p>
+      </div>
+    </div>
+  </div>
+</footer>
     </div>
   );
 }

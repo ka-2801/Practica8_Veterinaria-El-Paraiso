@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Contact form inserts directly from the browser into `contact_submissions` (anon insert-only RLS, no reads) — simplest safe path; validation in `src/lib/contact-schema.ts` plus DB CHECK constraints.
+- Landing is one page with hash anchors (#servicios etc.) as the user asked for a single scrolling site with a fixed navbar.

@@ -271,7 +271,7 @@ function Index() {
   <div className="bg-gray-900 px-4 py-8 text-white">
     <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-right">
       <img
-        src="/cucei-logo.png"
+        src="/cucei-logo.webp"
         alt="Logo CUCEI"
         className="h-20 w-auto rounded-md bg-white p-1"
       />

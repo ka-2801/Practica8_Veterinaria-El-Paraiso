@@ -4,7 +4,6 @@ import {
   Stethoscope, Syringe, Bug, Scissors, HeartPulse, Bone, BedDouble, ClipboardCheck,
   Star, MapPin, Clock, Phone, Menu, X, PawPrint, Heart,
 } from "lucide-react";
-import heroAsset from "@/assets/hero-veterinaria.png.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Button } from "@/components/ui/button";
@@ -122,7 +121,7 @@ function Index() {
       <Navbar />
 
       <section id="inicio" className="relative flex min-h-svh items-center overflow-hidden">
-        <img src={heroAsset.url} alt="Fachada de Veterinaria El Paraíso en C. Aldama 27" fetchPriority="high" decoding="async" width={560} height={411} className="absolute inset-0 h-full w-full object-cover" />
+        <img src="/hero-veterinaria.png" alt="Fachada de Veterinaria El Paraíso en C. Aldama 27" fetchPriority="high" decoding="async" width={560} height={411} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-6xl px-4 pt-16">
           <div className="max-w-xl text-primary-foreground">

@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { contactSchema, motivos } from "@/lib/contact-schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,8 +15,8 @@ export function ContactForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const raw = Object.fromEntries(new FormData(form));
-    const parsed = contactSchema.safeParse(raw);
+    const data = new FormData(form);
+    const parsed = contactSchema.safeParse(Object.fromEntries(data));
     if (!parsed.success) {
       const errs: Errors = {};
       for (const issue of parsed.error.issues) {
@@ -25,25 +24,33 @@ export function ContactForm() {
         if (!errs[key]) errs[key] = issue.message;
       }
       setErrors(errs);
+      setStatus("idle");
       return;
     }
     setErrors({});
     setStatus("sending");
-    const { error } = await supabase.from("contact_submissions").insert(parsed.data);
-    if (error) {
+    try {
+      const response = await fetch("https://formspree.io/f/xeagwaoz", {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("ok");
+    } catch {
       setStatus("error");
-      return;
     }
-    form.reset();
-    setStatus("ok");
   }
 
   if (status === "ok") {
     return (
       <div role="status" className="flex flex-col items-center gap-4 rounded-3xl bg-card p-10 text-center shadow-soft">
         <CheckCircle2 className="size-14 text-secondary" />
-        <h3 className="font-display text-2xl font-semibold">¡Gracias! Recibimos tu solicitud</h3>
-        <p className="text-muted-foreground">Te contactaremos pronto para confirmar tu cita.</p>
+        <h3 className="font-display text-2xl font-semibold">¡Gracias! Recibimos tu solicitud, te contactaremos pronto</h3>
         <Button variant="outline" onClick={() => setStatus("idle")}>Enviar otra solicitud</Button>
       </div>
     );
